@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zero · Мифы о России</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1a1423;
+      padding: 20px;
+    }
+
+    /* ----- ZERO-БЛОК (СКАЗКА + СТЕРЕОТИПЫ) ----- */
+    .zero-block {
+      position: relative;
+      max-width: 1400px;
+      width: 100%;
+      min-height: 850px;
+      background: linear-gradient(145deg, #2d1b36 0%, #4a2c5e 100%);
+      border-radius: 64px;
+      padding: 40px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6), inset 0 0 0 2px rgba(255,215,150,0.15);
+      overflow: hidden;
+      border: 1px solid rgba(255, 240, 200, 0.25);
+    }
+
+    /* Декоративный сказочный фон (элемент 1) */
+    .fairy-dust {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle at 20% 30%, #fcd34d22 0%, transparent 50%),
+                  radial-gradient(circle at 80% 70%, #fbbfbf33 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 1;
+      animation: dustGlow 8s infinite alternate;
+    }
+    @keyframes dustGlow {
+      0% { opacity: 0.5; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.05); }
+    }
+
+    /* Летящие гуси-лебеди (элемент 2 + анимация 1) */
+    .geese {
+      position: absolute;
+      top: 15%; right: 5%;
+      font-size: 4.5rem;
+      color: #ffeac2;
+      filter: drop-shadow(0 0 15px #fcd34d);
+      z-index: 10;
+      animation: flyGeese 12s infinite ease-in-out;
+    }
+    @keyframes flyGeese {
+      0% { transform: translate(0,0) rotate(-5deg); }
+      25% { transform: translate(-30px, -25px) rotate(0deg); }
+      50% { transform: translate(20px, 10px) rotate(5deg); }
+      75% { transform: translate(-40px, -15px) rotate(-3deg); }
+      100% { transform: translate(0,0) rotate(-5deg); }
+    }
+
+    /* Колобок (элемент 3 + анимация 2) */
+    .kolobok {
+      position: absolute;
+      bottom: 8%; left: 5%;
+      font-size: 3.2rem;
+      background: #f5d742;
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 15px 0 #b45309, 0 20px 30px black;
+      border: 3px solid #ffe28c;
+      animation: rollKolobok 9s infinite linear;
+      z-index: 12;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .kolobok i { font-size: 2.5rem; color: #8b4513; }
+    @keyframes rollKolobok {
+      0% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(160px) rotate(20deg); }
+      40% { transform: translateX(320px) rotate(-10deg); }
+      60% { transform: translateX(200px) rotate(15deg); }
+      80% { transform: translateX(60px) rotate(-5deg); }
+      100% { transform: translateX(0) rotate(0deg); }
+    }
+    .kolobok:hover { animation-play-state: paused; background: #fde047; }
+
+    /* Волк и семеро козлят (элемент 4) */
+    .wolf-kids {
+      position: absolute;
+      bottom: 15%; right: 8%;
+      display: flex;
+      gap: 5px;
+      background: #352c42cc;
+      backdrop-filter: blur(5px);
+      padding: 12px 18px;
+      border-radius: 60px;
+      border: 1px solid #aa9fc0;
+      z-index: 9;
+      animation: floatWolf 6s infinite alternate;
+    }
+    @keyframes floatWolf {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-15px); }
+    }
+    .wolf { font-size: 2.8rem; color: #9ca3af; filter: drop-shadow(0 4px 6px black); }
+    .kids { font-size: 1.8rem; margin-left: 5px; color: #fde68a; }
+
+    /* Основной контент (Заголовок — элемент 5) */
+    .content {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      color: #f9f2e7;
+    }
+    h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      text-shadow: 0 8px 20px #00000070;
+    }
+    .sub {
+      font-size: 1.5rem;
+      color: #fcd34d;
+      letter-spacing: 2px;
+    }
+
+    /* Сетка мифов (элементы 6-10) */
+    .myths-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-top: 40px;
+    }
+    .myth-card {
+      background: rgba(20, 10, 30, 0.5);
+      backdrop-filter: blur(12px);
+      border-radius: 32px;
+      padding: 24px 18px;
+      border: 1px solid #eab30840;
+      box-shadow: 0 15px 25px -10px black;
+      transition: all 0.25s;
+      animation: cardAppear 0.6s backwards;
+      transform-origin: center;
+    }
+    .myth-card:nth-child(1) { animation-delay: 0.1s; }
+    .myth-card:nth-child(2) { animation-delay: 0.3s; }
+    .myth-card:nth-child(3) { animation-delay: 0.5s; }
+    .myth-card:nth-child(4) { animation-delay: 0.7s; }
+    
+    @keyframes cardAppear {
+      0% { opacity: 0; transform: scale(0.7) rotate(-2deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0); }
+    }
+    .myth-card:hover {
+      transform: translateY(-12px) rotate(1deg);
+      background: #45355acc;
+      border-color: #fcd34d;
+      box-shadow: 0 25px 30px -8px black;
+    }
+    .myth-icon { font-size: 2.6rem; margin-bottom: 10px; }
+    .myth-title { font-weight: 700; font-size: 1.4rem; margin-bottom: 8px; color: #fde68a; }
+    .myth-desc { font-size: 1rem; opacity: 0.9; }
+
+    /* ТРИГГЕР-ЭЛЕМЕНТ (обязательный) + анимация */
+    .trigger-btn {
+      margin-top: 40px;
+      align-self: flex-start;
+      background: #fcd34d;
+      border: none;
+      padding: 18px 38px;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: #1e1428;
+      box-shadow: 0 15px 0 #b45309, 0 10px 30px black;
+      cursor: pointer;
+      transition: all 0.1s;
+      border: 2px solid #fffbeb;
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      z-index: 25;
+      position: relative;
+    }
+    .trigger-btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 6px 0 #b45309, 0 10px 20px black;
+    }
+    /* анимация пульсации для триггера */
+    .trigger-btn i { animation: pulseIcon 1.6s infinite; }
+    @keyframes pulseIcon {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.2); color: #7e1d1d; }
+    }
+
+    /* Режим "разрушения мифов" — запускается триггером */
+    .zero-block.myth-busted .myth-card {
+      animation: bust 0.8s forwards !important;
+    }
+    @keyframes bust {
+      0% { opacity: 1; filter: blur(0); }
+      50% { opacity: 0.5; filter: blur(4px); background: #c2410c; }
+      100% { opacity: 0; transform: scale(0) rotate(10deg); display: none; }
+    }
+
+    /* Скрытая правда — появляется после триггера (элемент 11) */
+    .truth-reveal {
+      margin-top: 25px;
+      font-size: 1.6rem;
+      background: #2e7d5ecc;
+      backdrop-filter: blur(8px);
+      padding: 20px 30px;
+      border-radius: 60px;
+      border-left: 8px solid #fcd34d;
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: 0.5s;
+      pointer-events: none;
+    }
+    .zero-block.myth-busted .truth-reveal {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    /* Доп. элементы: балалайка/медведь (элемент 12) */
+    .bear-balalaika {
+      position: absolute;
+      top: 12%; left: 2%;
+      font-size: 3.5rem;
+      opacity: 0.6;
+      animation: sway 5s infinite;
+      z-index: 8;
+    }
+    @keyframes sway { 0%,100%{ transform: rotate(-10deg); } 50%{ transform: rotate(10deg); } }
+
+    /* Элемент 13: матрёшка */
+    .matryoshka {
+      position: absolute;
+      bottom: 20%; left: 18%;
+      font-size: 2.2rem;
+      background: #be123c44;
+      padding: 10px;
+      border-radius: 50%;
+      animation: spinSlow 12s infinite linear;
+    }
+    @keyframes spinSlow { 100% { transform: rotate(360deg); } }
+    
+    @media (max-width: 900px) {
+      .myths-grid { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="zero-block" id="mythZeroBlock">
+  <!-- Фон и декоративные элементы (более 10) -->
+  <div class="fairy-dust"></div>
+  <div class="geese"><i class="fas fa-dove"></i><i class="fas fa-feather-alt"></i> Гуси-лебеди</div>
+  <div class="kolobok" title="Колобок — катится по России"><i class="fas fa-circle"></i>😊</div>
+  <div class="wolf-kids"><span class="wolf">🐺</span><span class="kids">🐐🐐🐐🐐🐐🐐🐐</span></div>
+  <div class="bear-balalaika">🐻🎸</div>
+  <div class="matryoshka"><i class="fas fa-doll"></i></div>
+  
+  <!-- Основной текст -->
+  <div class="content">
+    <div>
+      <div class="sub">Россия глазами мира · мифы иностранных студентов</div>
+      <h1>СКАЗКИ,<br>В КОТОРЫЕ ВЕРЯТ</h1>
+    </div>
+
+    <!-- Сетка стереотипов (элементы 6-10) -->
+    <div class="myths-grid" id="mythsGrid">
+      <div class="myth-card">
+        <div class="myth-icon">🐻❄️</div>
+        <div class="myth-title">Медведи на улицах</div>
+        <div class="myth-desc">«В России по городам ходят медведи, играют на балалайке»</div>
+      </div>
+      <div class="myth-card">
+        <div class="myth-icon">❄️🥶</div>
+        <div class="myth-title">Вечная зима</div>
+        <div class="myth-desc">«В России всегда -30, и снег никогда не тает»</div>
+      </div>
+      <div class="myth-card">
+        <div class="myth-icon">🍲🥄</div>
+        <div class="myth-title">Только борщ и водка</div>
+        <div class="myth-desc">«Русские едят исключительно борщ и пьют водку на завтрак»</div>
+      </div>
+      <div class="myth-card">
+        <div class="myth-icon">🧸👑</div>
+        <div class="myth-title">Все суровые</div>
+        <div class="myth-desc">«Русские никогда не улыбаются, а если улыбаются — это подозрительно»</div>
+      </div>
+    </div>
+
+    <!-- ТРИГГЕР-ЭЛЕМЕНТ (обязателен) -->
+    <button class="trigger-btn" id="magicTrigger"><i class="fas fa-magic"></i> РАЗРУШИТЬ МИФЫ <i class="fas fa-hat-wizard"></i></button>
+
+    <!-- Правда, появляется после триггера -->
+    <div class="truth-reveal" id="truthMessage">
+      <i class="fas fa-check-circle" style="margin-right: 15px;"></i> 
+      ПРАВДА: В России 4 сезона, медведи в лесах, еда разнообразная, а люди — самые гостеприимные! 
+      <span style="display:block; font-size:1rem; margin-top:8px;">— говорят иностранные студенты ТюмГУ</span>
+    </div>
+    
+    <!-- еще один декоративный элемент: избушка (14-й элемент) -->
+    <div style="position:absolute; bottom:5%; right:18%; font-size:2rem; opacity:0.3; z-index:5;">🏚️</div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ТРИГГЕР: активация разрушения мифов + анимации
+    const block = document.getElementById('mythZeroBlock');
+    const trigger = document.getElementById('magicTrigger');
+    const truth = document.getElementById('truthMessage');
+    
+    // Дополнительная анимация: при клике на колобка тоже триггерит (как бонус)
+    const kolobok = document.querySelector('.kolobok');
+    
+    function bustMyths() {
+      if (block.classList.contains('myth-busted')) return;
+      block.classList.add('myth-busted');
+      
+      // Включаем дополнительные эффекты: гуси улетают быстрее (анимация 7+)
+      const geese = document.querySelector('.geese');
+      geese.style.animation = 'flyGeese 2s infinite';
+      
+      // Медведь роняет балалайку (шутка) 
+      const bear = document.querySelector('.bear-balalaika');
+      bear.style.opacity = '0.2';
+      bear.innerHTML = '🐻💤';
+      
+      // Колобок останавливается
+      kolobok.style.animationPlayState = 'paused';
+      kolobok.style.filter = 'grayscale(0.8)';
+      
+      // меняем текст триггера
+      trigger.innerHTML = '<i class="fas fa-check"></i> МИФЫ РАЗРУШЕНЫ <i class="fas fa-flag-checkered"></i>';
+    }
+    
+    trigger.addEventListener('click', bustMyths);
+    kolobok.addEventListener('click', bustMyths);  // триггер через Колобка (интерактив)
+    
+    // При загрузке добавляем небольшую задержку для анимаций появления
+    window.addEventListener('load', () => {
+      // элементы уже анимированы через CSS
+    });
+    
+    // Всего анимаций:
+    // 1. dustGlow (фон)
+    // 2. flyGeese (гуси)
+    // 3. rollKolobok (колобок)
+    // 4. floatWolf (волк)
+    // 5. cardAppear (карточки)
+    // 6. pulseIcon (иконка триггера)
+    // 7. bust (разрушение карточек) + sway (медведь) + spinSlow (матрешка)
+    // Элементов > 10.
+  })();
+</script>
+</body>
+</html>
